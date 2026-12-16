@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#fdf6e6" />
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('3s.theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'dark' ? '#16120f' : '#fdf6e6');
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Terms of Use · ThreeInRoom</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
+    <link rel="stylesheet" href="/assets/css/app.css?v=3" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__in">
+        <a class="brand" href="/">
+          <img class="brand__logo" src="/assets/logo.svg" alt="" width="32" height="32" />
+          <span class="brand__name">ThreeInRoom</span>
+        </a>
+      </div>
+    </nav>
+
+    <main class="doc">
+      <h1>Terms of Use</h1>
+      <p class="doc__date">Last updated: 16 December 2026</p>
+
+      <h2>What this is</h2>
+      <p>ThreeInRoom seats you in a text chat room with up to two other people chosen at random. Nobody has a name or an account. When someone leaves a room, another person may take the seat.</p>
+
+      <h2>Who can use it</h2>
+      <p>You must be 18 or older. By tapping Start Chatting you confirm that you are.</p>
+
+      <h2>What you must not do</h2>
+      <ul>
+        <li>Send anything illegal, or anything sexual that involves a minor in any way.</li>
+        <li>Threaten, harass or bully the people in your room.</li>
+        <li>Send spam, advertising or scams, or run bots in the rooms.</li>
+        <li>Share someone's private information, or try to find out who the others are.</li>
+        <li>Attack the service or try to disturb how it runs.</li>
+      </ul>
+
+      <h2>Stay safe</h2>
+      <p>The people you meet here are strangers. Do not give your full name, address, passwords, or anything about your money. If a room is unpleasant, tap Skip: you leave it at once and are seated somewhere else.</p>
+
+      <h2>What we can and cannot do</h2>
+      <p>Messages are relayed between the seats of a room and are not stored, so we cannot review a past conversation. We may limit or block connections that misuse the service.</p>
+
+      <h2>No warranty</h2>
+      <p>The service is provided as it is, without any guarantee that it is available, free of errors, or that the people in it behave well. You use it at your own risk.</p>
+
+      <h2>Changes</h2>
+      <p>These terms may change. The date above shows the latest version. See also the <a href="/privacy">Privacy Policy</a>.</p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#fdf6e6" />
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('3s.theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'dark' ? '#16120f' : '#fdf6e6');
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Privacy Policy · ThreeInRoom</title>
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
+    <link rel="stylesheet" href="/assets/css/app.css?v=3" />
+  </head>
+  <body>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__in">
+        <a class="brand" href="/">
+          <img class="brand__logo" src="/assets/logo.svg" alt="" width="32" height="32" />
+          <span class="brand__name">ThreeInRoom</span>
+        </a>
+      </div>
+    </nav>
+
+    <main class="doc">
+      <h1>Privacy Policy</h1>
+      <p class="doc__date">Last updated: 16 December 2026</p>
+
+      <h2>The short version</h2>
+      <p>No account, no name, no cookies. What you write goes to the people seated in your room at that moment and is not stored.</p>
+
+      <h2>Messages</h2>
+      <p>The server passes each message to the other seats of your room and keeps no copy: there is no database of conversations and no log of what is said. Someone who takes a seat later does not see what was written before. The other people in your room can of course read, copy or screenshot what you send them.</p>
+
+      <h2>Your connection</h2>
+      <p>Like any website, the server sees your IP address while you are connected. The chat server uses it to limit how many connections one address can open at once and holds it in memory only for as long as you are connected. The pages are served by Vercel and the chat by a server we rent; both may keep ordinary technical logs of connections.</p>
+
+      <h2>On your device</h2>
+      <p>One setting is saved in your browser: the light or dark theme you chose. Nothing else is saved, and nothing is used to follow you from one visit to the next.</p>
+
+      <h2>Other services</h2>
+      <p>The page loads its font from Fontshare, which sees your IP address when your browser asks for the font file. There are no analytics and no advertising scripts.</p>
+
+      <h2>Changes</h2>
+      <p>This policy may change. The date above shows the latest version. See also the <a href="/terms">Terms of Use</a>.</p>
+    </main>
+  </body>
+</html>

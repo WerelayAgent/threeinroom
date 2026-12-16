@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="16" fill="#ffd84d"/>
+  <rect x="1" y="1" width="62" height="62" rx="15" fill="none" stroke="#16120f" stroke-width="2.5"/>
+  <!-- Three seats / bubbles: Cream, Pink, Blue -->
+  <circle cx="21" cy="25" r="7.5" fill="#fdf6e6" stroke="#16120f" stroke-width="2.4"/>
+  <circle cx="43" cy="25" r="7.5" fill="#ffb3d1" stroke="#16120f" stroke-width="2.4"/>
+  <circle cx="32" cy="41" r="8" fill="#8fd3ff" stroke="#16120f" stroke-width="2.4"/>
+</svg>

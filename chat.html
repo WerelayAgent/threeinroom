@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="theme-color" content="#fdf6e6" />
+    <script>
+      (function () {
+        var t = null;
+        try { t = localStorage.getItem('3s.theme'); } catch (e) {}
+        if (t !== 'light' && t !== 'dark') t = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        document.documentElement.setAttribute('data-theme', t);
+        document.querySelector('meta[name=theme-color]').setAttribute('content', t === 'dark' ? '#16120f' : '#fdf6e6');
+        if (location.pathname === '/chat') document.documentElement.classList.add('route-chat');
+      })();
+    </script>
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content" />
+    <title>ThreeInRoom: anonymous chat in rooms of three</title>
+    <meta name="description" content="ThreeInRoom seats you in a room with two random strangers for an anonymous, text-only chat. No sign-up, no names, nothing stored." />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ThreeInRoom" />
+    <meta property="og:title" content="ThreeInRoom: anonymous chat in rooms of three" />
+    <meta property="og:description" content="One tap seats you with two random strangers. Text only, anonymous, nothing stored." />
+    <link rel="canonical" href="https://threeinroom.live/" />
+    <meta property="og:url" content="https://threeinroom.live/" />
+    <meta property="og:image" content="https://threeinroom.live/assets/og.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@threeinroom" />
+    <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
+    <link rel="stylesheet" href="https://api.fontshare.com/v2/css?f[]=satoshi@1&display=swap" />
+    <link rel="stylesheet" href="/assets/css/app.css?v=3" />
+    <style>
+      .route-chat #view-landing { display: none; }
+    </style>
+  </head>
+  <body>
+    <!-- ================= LANDING ================= -->
+    <div class="landing" id="view-landing">
+      <div class="aurora" aria-hidden="true"></div>
+
+      <nav class="nav" aria-label="Main">
+        <div class="nav__in">
+          <a class="brand" href="/">
+            <img class="brand__logo" src="/assets/logo.svg" alt="" width="32" height="32" />
+            <span class="brand__name">ThreeInRoom</span>
+          </a>
+          <span class="online" data-online hidden></span>
+          <div class="nav__tools">
+            <button class="round" type="button" data-theme-toggle aria-label="Switch theme">
+              <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+              <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+          </div>
+        </div>
+      </nav>
+
+      <main>
+        <section class="hero">
+          <h1 class="hero__title">Talk to two strangers at once.</h1>
+          <p class="hero__text">One tap seats you in a room with two random strangers. Text only, anonymous, no sign-up. When someone leaves, a new stranger takes the seat. Messages are relayed between the three of you and never stored.</p>
+
+          <a class="btn" id="startBtn" href="/chat">Start Chatting</a>
+
+          <p class="age">18+ only. By tapping Start Chatting you confirm you are 18 or older and agree to our <a href="/terms">Terms</a> and <a href="/privacy">Privacy Policy</a>.</p>
+
+          <div class="trio" aria-hidden="true">
+            <p class="trio__label">A room has three seats</p>
+            <div class="trio__msgs">
+              <span class="who" data-seat="0"><span class="who__dot"></span>Cream</span>
+              <div class="msg msg--them" data-seat="0">is anyone else awake right now</div>
+              <span class="who" data-seat="1"><span class="who__dot"></span>Pink</span>
+              <div class="msg msg--them" data-seat="1">always. it is 4am here</div>
+              <div class="msg msg--me" data-seat="2">then that makes three of us</div>
+            </div>
+          </div>
+
+          <nav class="links" id="links" aria-label="ThreeInRoom elsewhere" hidden></nav>
+        </section>
+
+        <aside class="note" id="coin" hidden>
+          <p class="note__label">Coin Address</p>
+          <code class="note__address" id="coinAddress" dir="ltr"></code>
+        </aside>
+      </main>
+
+      <footer class="foot">
+        <p>ThreeInRoom &middot; be kind to the two on the other side.</p>
+        <p>An independent project. Anonymous, text-only, nothing stored.</p>
+        <nav class="foot__links" aria-label="Site links">
+          <a href="/terms">Terms of Use</a>
+          <a href="/privacy">Privacy Policy</a>
+        </nav>
+      </footer>
+    </div>
+
+    <!-- ================= CHAT ================= -->
+    <div class="chat" id="view-chat" translate="no" hidden>
+      <header class="nav">
+        <div class="nav__in">
+          <a class="brand" href="/" id="homeLink" aria-label="ThreeInRoom home">
+            <img class="brand__logo" src="/assets/logo.svg" alt="" width="32" height="32" />
+            <span class="brand__name">ThreeInRoom</span>
+          </a>
+          <span class="online" data-online hidden></span>
+          <div class="nav__tools">
+            <button class="round" type="button" data-theme-toggle aria-label="Switch theme">
+              <svg class="theme__sun" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path></svg>
+              <svg class="theme__moon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="seats" id="seats" aria-label="Seats of this room"></div>
+
+      <main class="stage">
+        <div class="msgs" id="msgs" aria-live="polite"></div>
+        <button class="new-msgs" id="newMsgs" type="button" hidden>New messages</button>
+        <div class="hint" id="hint" hidden>
+          <p class="hint__text" id="hintText"></p>
+          <button class="hint__btn" id="hintBtn" type="button" hidden>Try again</button>
+        </div>
+      </main>
+
+      <p class="typing" id="typing" aria-live="polite">
+        <span id="typingText"></span><span aria-hidden="true"><span class="typing__dot">.</span><span class="typing__dot">.</span><span class="typing__dot">.</span></span>
+      </p>
+
+      <form class="composer" id="composer" autocomplete="off">
+        <div class="composer__in">
+          <button class="skip" id="skipBtn" type="button" disabled>
+            <span id="skipText">Skip</span><span class="skip__key" aria-hidden="true">(Esc)</span>
+          </button>
+          <div class="field">
+            <input id="input" type="text" placeholder="Say something…" maxlength="1000" dir="auto" enterkeyhint="send" disabled />
+          </div>
+          <button class="send" id="sendBtn" type="submit" disabled>Send</button>
+        </div>
+      </form>
+    </div>
+
+    <script type="module" src="/assets/js/app.js?v=5"></script>
+  </body>
+</html>
